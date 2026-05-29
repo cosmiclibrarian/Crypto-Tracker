@@ -18,14 +18,11 @@ export const Home = () => {
   const [filteredList, setFilteredList] = useState<Crypto[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  const [viewMode, setViewMode] =
-    useState<ViewMode>("grid");
+  const [viewMode, setViewMode] = useState<ViewMode>("grid");
 
-  const [sortBy, setSortBy] =
-    useState<SortOption>("market_cap_rank");
+  const [sortBy, setSortBy] = useState<SortOption>("market_cap_rank");
 
-  const [searchQuery, setSearchQuery] =
-    useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   useEffect(() => {
     fetchCryptoData();
@@ -53,12 +50,8 @@ export const Home = () => {
   const filterAndSort = () => {
     const filtered = cryptoList.filter(
       (crypto) =>
-        crypto.name
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
-        crypto.symbol
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase())
+        crypto.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        crypto.symbol.toLowerCase().includes(searchQuery.toLowerCase()),
     );
 
     filtered.sort((a, b) => {
@@ -73,10 +66,7 @@ export const Home = () => {
           return b.current_price - a.current_price;
 
         case "change":
-          return (
-            a.price_change_percentage_24h -
-            b.price_change_percentage_24h
-          );
+          return a.price_change_percentage_24h - b.price_change_percentage_24h;
 
         case "market_cap":
           return a.market_cap - b.market_cap;
@@ -96,9 +86,7 @@ export const Home = () => {
           <div className="logo-section">
             <h1>🚀 Crypto Tracker</h1>
 
-            <p>
-              Real-time cryptocurrency prices and market data
-            </p>
+            <p>Real-time cryptocurrency prices and market data</p>
           </div>
 
           <div className="search-section">
@@ -106,9 +94,7 @@ export const Home = () => {
               type="text"
               placeholder="Search cryptos..."
               className="search-input"
-              onChange={(e) =>
-                setSearchQuery(e.target.value)
-              }
+              onChange={(e) => setSearchQuery(e.target.value)}
               value={searchQuery}
             />
           </div>
@@ -121,41 +107,27 @@ export const Home = () => {
 
           <select
             value={sortBy}
-            onChange={(e) =>
-              setSortBy(e.target.value as SortOption)
-            }
+            onChange={(e) => setSortBy(e.target.value as SortOption)}
           >
             <option value="market_cap_rank">Rank</option>
             <option value="name">Name</option>
-            <option value="price">
-              Price (Low to High)
-            </option>
-            <option value="price_desc">
-              Price (High to Low)
-            </option>
-            <option value="change">
-              24h Change
-            </option>
-            <option value="market_cap">
-              Market Cap
-            </option>
+            <option value="price">Price (Low to High)</option>
+            <option value="price_desc">Price (High to Low)</option>
+            <option value="change">24h Change</option>
+            <option value="market_cap">Market Cap</option>
           </select>
         </div>
 
         <div className="view-toggle">
           <button
-            className={
-              viewMode === "grid" ? "active" : ""
-            }
+            className={viewMode === "grid" ? "active" : ""}
             onClick={() => setViewMode("grid")}
           >
             Grid
           </button>
 
           <button
-            className={
-              viewMode === "list" ? "active" : ""
-            }
+            className={viewMode === "list" ? "active" : ""}
             onClick={() => setViewMode("list")}
           >
             List
@@ -172,19 +144,13 @@ export const Home = () => {
       ) : (
         <div className={`crypto-container ${viewMode}`}>
           {filteredList.map((crypto) => (
-            <CryptoCard
-              crypto={crypto}
-              key={crypto.id}
-            />
+            <CryptoCard crypto={crypto} key={crypto.id} />
           ))}
         </div>
       )}
 
       <footer className="footer">
-        <p>
-          Data provided by CoinGecko API • Updated every
-          30 seconds
-        </p>
+        <p>Data provided by CoinGecko API • Updated every 30 seconds</p>
       </footer>
     </div>
   );
